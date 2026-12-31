@@ -1,0 +1,130 @@
+[
+  {
+    "name": "District Hospital, Belagavi",
+    "district": "Belagavi",
+    "kind": "hospital",
+    "lat": 15.64,
+    "lon": 74.51,
+    "placeholder": true
+  },
+  {
+    "name": "Relief Shelter, Belagavi",
+    "district": "Belagavi",
+    "kind": "shelter",
+    "lat": 15.64,
+    "lon": 74.51,
+    "placeholder": true
+  },
+  {
+    "name": "District Hospital, Chikkamagaluru",
+    "district": "Chikkamagaluru",
+    "kind": "hospital",
+    "lat": 13.28,
+    "lon": 75.4986,
+    "placeholder": true
+  },
+  {
+    "name": "Relief Shelter, Chikkamagaluru",
+    "district": "Chikkamagaluru",
+    "kind": "shelter",
+    "lat": 13.28,
+    "lon": 75.4986,
+    "placeholder": true
+  },
+  {
+    "name": "District Hospital, Dakshina Kannada",
+    "district": "Dakshina Kannada",
+    "kind": "hospital",
+    "lat": 12.82,
+    "lon": 75.455,
+    "placeholder": true
+  },
+  {
+    "name": "Relief Shelter, Dakshina Kannada",
+    "district": "Dakshina Kannada",
+    "kind": "shelter",
+    "lat": 12.82,
+    "lon": 75.455,
+    "placeholder": true
+  },
+  {
+    "name": "District Hospital, Hassan",
+    "district": "Hassan",
+    "kind": "hospital",
+    "lat": 12.91,
+    "lon": 75.705,
+    "placeholder": true
+  },
+  {
+    "name": "Relief Shelter, Hassan",
+    "district": "Hassan",
+    "kind": "shelter",
+    "lat": 12.91,
+    "lon": 75.705,
+    "placeholder": true
+  },
+  {
+    "name": "District Hospital, Kodagu",
+    "district": "Kodagu",
+    "kind": "hospital",
+    "lat": 12.425,
+    "lon": 75.74,
+    "placeholder": true
+  },
+  {
+    "name": "Relief Shelter, Kodagu",
+    "district": "Kodagu",
+    "kind": "shelter",
+    "lat": 12.425,
+    "lon": 75.74,
+    "placeholder": true
+  },
+  {
+    "name": "District Hospital, Shivamogga",
+    "district": "Shivamogga",
+    "kind": "hospital",
+    "lat": 13.814,
+    "lon": 75.038,
+    "placeholder": true
+  },
+  {
+    "name": "Relief Shelter, Shivamogga",
+    "district": "Shivamogga",
+    "kind": "shelter",
+    "lat": 13.814,
+    "lon": 75.038,
+    "placeholder": true
+  },
+  {
+    "name": "District Hospital, Udupi",
+    "district": "Udupi",
+    "kind": "hospital",
+    "lat": 13.86,
+    "lon": 74.82,
+    "placeholder": true
+  },
+  {
+    "name": "Relief Shelter, Udupi",
+    "district": "Udupi",
+    "kind": "shelter",
+    "lat": 13.86,
+    "lon": 74.82,
+    "placeholder": true
+  },
+  {
+    "name": "District Hospital, Uttara Kannada",
+    "district": "Uttara Kannada",
+    "kind": "hospital",
+    "lat": 14.9083,
+    "lon": 74.615,
+    "placeholder": true
+  },
+  {
+    "name": "Relief Shelter, Uttara Kannada",
+    "district": "Uttara Kannada",
+    "kind": "shelter",
+    "lat": 14.9083,
+    "lon": 74.615,
+    "placeholder": true
+  }
+]

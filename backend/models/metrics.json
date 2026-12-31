@@ -1,0 +1,36 @@
+{
+  "trained_at": "2026-12-11T07:01:25Z",
+  "n_train": 2100,
+  "n_test": 1560,
+  "positives_train": 83,
+  "positives_test": 19,
+  "pr_auc": 0.6069,
+  "roc_auc": 0.9904,
+  "precision_at_05": 0.3333,
+  "recall_at_05": 0.8421,
+  "features": [
+    "rain_3d_mm",
+    "rain_5d_mm",
+    "humidity_pct",
+    "rain_7d_mm",
+    "wet_spell_days",
+    "rain_mm",
+    "api_mm",
+    "slope_x_saturation",
+    "sm_deep_pct",
+    "heavy_rain"
+  ],
+  "coefficients": {
+    "rain_3d_mm": 3.4523,
+    "rain_5d_mm": -0.5454,
+    "humidity_pct": -0.3947,
+    "rain_7d_mm": 0.301,
+    "wet_spell_days": 0.2556,
+    "rain_mm": 0.1434,
+    "api_mm": -0.2627,
+    "slope_x_saturation": 0.1253,
+    "sm_deep_pct": 0.5196,
+    "heavy_rain": -0.0701
+  },
+  "note": "Trained on simulated data"
+}

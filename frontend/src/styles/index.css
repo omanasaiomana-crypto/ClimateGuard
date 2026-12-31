@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* surfaces */
+  --bg-0: #06110b;      /* page background */
+  --bg-1: #0a1a12;      /* panel */
+  --bg-2: #0f2419;      /* raised panel, table header, input */
+  --bg-3: #143021;      /* hover, selected row */
+  --line: #1b3727;      /* hairline borders */
+  --line-strong: #2a5239;
+
+  /* text */
+  --ink: #e2eee5;       /* primary text */
+  --ink-2: #a3bcab;     /* secondary text */
+  --ink-3: #62806c;     /* micro-labels, axis */
+
+  /* action + state */
+  --lime: #c4f236;      /* primary action, active tab, live */
+  --lime-ink: #08160d;  /* text on lime */
+  --lime-dim: #7fa81f;
+  --amber: #f2a93b;     /* human gate, pending approval, prototype chips */
+  --amber-ink: #1d1305;
+
+  /* risk (always paired with a text label) */
+  --risk-green: #3fb46c;   /* Green  -> LOW      */
+  --risk-yellow: #e6c84a;  /* Yellow -> MODERATE */
+  --risk-orange: #f07a1f;  /* Orange -> HIGH     */
+  --risk-red: #e5484d;     /* Red    -> SEVERE   */
+  --risk-red-bg: #4a1a1b;  /* critical row fill  */
+
+  /* map legend */
+  --map-saturation: #3a78d8;
+  --map-marginal: #c99a2e;
+  --map-failed: #e5484d;
+  --map-runout: #d9692a;
+
+  --radius: 3px;
+  --radius-lg: 4px;
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Backward compatibility aliases */
+  --canvas: var(--bg-0);
+  --surface: var(--bg-1);
+  --navy-950: #040c07;
+  --navy-900: var(--bg-1);
+  --navy-800: var(--bg-2);
+  --navy-600: var(--bg-3);
+  --ink-700: var(--ink);
+  --ink-500: var(--ink-2);
+  --accent-500: var(--lime);
+  --accent-600: var(--lime-dim);
+  --teal-600: #227552;
+  --success: var(--risk-green);
+  --warning: var(--amber);
+  --danger: var(--risk-red);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--line);
+  }
+
+  body {
+    background-color: var(--bg-0);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 2px;
+  }
+
+  /* Tactical dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-0);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--lime-dim);
+  }
+}
+
+/* Diagonal hatched background utilities */
+.hatched-high {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(240, 122, 31, 0.35) 0,
+    rgba(240, 122, 31, 0.35) 6px,
+    transparent 6px,
+    transparent 10px
+  );
+}
+
+.hatched-severe {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(229, 72, 77, 0.35) 0,
+    rgba(229, 72, 77, 0.35) 6px,
+    transparent 6px,
+    transparent 10px
+  );
+}
+
+.hatched-pending {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(242, 169, 59, 0.3) 0,
+    rgba(242, 169, 59, 0.3) 6px,
+    transparent 6px,
+    transparent 10px
+  );
+}
+
+/* Tactical subtle scanline/rain background texture for hero */
+.tactical-grid-bg {
+  background-image: radial-gradient(circle at 50% 0%, rgba(196, 242, 54, 0.08) 0%, transparent 70%),
+    linear-gradient(to bottom, rgba(6, 17, 11, 0.5) 0%, var(--bg-0) 100%);
+}
+
+/* Sweep line animation */
+@keyframes sweep {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(50%); }
+  100% { transform: translateX(200%); }
+}
+
+.animate-sweep {
+  animation: sweep 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sweep {
+    animation: none;
+  }
+}

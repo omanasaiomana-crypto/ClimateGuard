@@ -1,0 +1,5328 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ClimateGuard AI API",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health Check",
+        "description": "Service health check endpoint.",
+        "operationId": "health_check_api_health_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Health Check Api Health Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meta": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Get Meta",
+        "description": "Return system and dataset metadata.",
+        "operationId": "get_meta_api_meta_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/locations": {
+      "get": {
+        "tags": [
+          "locations"
+        ],
+        "summary": "List Locations",
+        "description": "List all locations with real computed risk metrics for as_of.",
+        "operationId": "list_locations_api_locations_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Simulation date YYYY-MM-DD",
+              "title": "As Of"
+            },
+            "description": "Simulation date YYYY-MM-DD"
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LocationSummary"
+                  },
+                  "title": "Response List Locations Api Locations Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/locations/{id}": {
+      "get": {
+        "tags": [
+          "locations"
+        ],
+        "summary": "Get Location",
+        "description": "Get location details and real computed risk summary by ID.",
+        "operationId": "get_location_api_locations__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Simulation date YYYY-MM-DD",
+              "title": "As Of"
+            },
+            "description": "Simulation date YYYY-MM-DD"
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/locations/{id}/features": {
+      "get": {
+        "tags": [
+          "locations"
+        ],
+        "summary": "Get Location Features",
+        "description": "Get full risk assessment and feature vector for a location as of a date.",
+        "operationId": "get_location_features_api_locations__id__features_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Simulation date YYYY-MM-DD",
+              "title": "As Of"
+            },
+            "description": "Simulation date YYYY-MM-DD"
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationRiskSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/locations/{id}/timeline": {
+      "get": {
+        "tags": [
+          "locations"
+        ],
+        "summary": "Get Location Timeline",
+        "description": "Get historical daily timeline points for all 122 days for a location.",
+        "operationId": "get_location_timeline_api_locations__id__timeline_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TimelinePoint"
+                  },
+                  "title": "Response Get Location Timeline Api Locations  Id  Timeline Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/locations/{id}/observations": {
+      "get": {
+        "tags": [
+          "locations"
+        ],
+        "summary": "Get Location Observations",
+        "description": "Get historical daily observations for a location, sorted date ascending.",
+        "operationId": "get_location_observations_api_locations__id__observations_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Start date YYYY-MM-DD",
+              "title": "Start"
+            },
+            "description": "Start date YYYY-MM-DD"
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "End date YYYY-MM-DD",
+              "title": "End"
+            },
+            "description": "End date YYYY-MM-DD"
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObservationSchema"
+                  },
+                  "title": "Response Get Location Observations Api Locations  Id  Observations Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit": {
+      "get": {
+        "tags": [
+          "audit"
+        ],
+        "summary": "List Audit",
+        "description": "Get audit log entries, newest first.",
+        "operationId": "list_audit_api_audit_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "event",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by event name",
+              "title": "Event"
+            },
+            "description": "Filter by event name"
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditEntrySchema"
+                  },
+                  "title": "Response List Audit Api Audit Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit/verify": {
+      "get": {
+        "tags": [
+          "audit"
+        ],
+        "summary": "Verify Audit Chain",
+        "description": "Verify cryptographic integrity of the audit hash chain.",
+        "operationId": "verify_audit_chain_api_audit_verify_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditVerifyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/risk/overview": {
+      "get": {
+        "tags": [
+          "risk"
+        ],
+        "summary": "Get Risk Overview",
+        "description": "Get regional risk overview with KPIs and locations sorted by risk score descending.",
+        "operationId": "get_risk_overview_api_risk_overview_get",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Simulation date YYYY-MM-DD",
+              "title": "As Of"
+            },
+            "description": "Simulation date YYYY-MM-DD"
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiskOverviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/risk/timeline": {
+      "get": {
+        "tags": [
+          "risk"
+        ],
+        "summary": "Get Risk Timeline",
+        "description": "Get regional daily aggregated risk timeline for all 122 days.",
+        "operationId": "get_risk_timeline_api_risk_timeline_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RiskTimelinePoint"
+                  },
+                  "title": "Response Get Risk Timeline Api Risk Timeline Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/risk/simulate": {
+      "post": {
+        "tags": [
+          "risk"
+        ],
+        "summary": "Simulate Risk",
+        "description": "Simulate risk and physics factor of safety for hypothetical parameter conditions.",
+        "operationId": "simulate_risk_api_risk_simulate_post",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sensors/nodes": {
+      "get": {
+        "tags": [
+          "sensors"
+        ],
+        "summary": "List Sensor Nodes",
+        "description": "List all deployed sensor nodes with latest telemetry reading and status.",
+        "operationId": "list_sensor_nodes_api_sensors_nodes_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SensorNodeSchema"
+                  },
+                  "title": "Response List Sensor Nodes Api Sensors Nodes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sensors/{node_id}/readings": {
+      "get": {
+        "tags": [
+          "sensors"
+        ],
+        "summary": "Get Node Readings",
+        "description": "Get sensor readings for a node, oldest first.",
+        "operationId": "get_node_readings_api_sensors__node_id__readings_get",
+        "parameters": [
+          {
+            "name": "node_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Node Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Max readings to return (oldest first)",
+              "default": 120,
+              "title": "Limit"
+            },
+            "description": "Max readings to return (oldest first)"
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SensorReadingSchema"
+                  },
+                  "title": "Response Get Node Readings Api Sensors  Node Id  Readings Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sensors/ingest": {
+      "post": {
+        "tags": [
+          "sensors"
+        ],
+        "summary": "Ingest Sensor Telemetry",
+        "description": "Ingest live sensor telemetry from HTTP or simulator.",
+        "operationId": "ingest_sensor_telemetry_api_sensors_ingest_post",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelemetryIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sensors/{node_id}/commands": {
+      "get": {
+        "tags": [
+          "sensors"
+        ],
+        "summary": "Get Node Commands",
+        "description": "Get pending device commands for node (stub for BE-07).",
+        "operationId": "get_node_commands_api_sensors__node_id__commands_get",
+        "parameters": [
+          {
+            "name": "node_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Node Id"
+            }
+          },
+          {
+            "name": "pending",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Filter for pending/unacked commands",
+              "default": true,
+              "title": "Pending"
+            },
+            "description": "Filter for pending/unacked commands"
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DeviceCommandSchema"
+                  },
+                  "title": "Response Get Node Commands Api Sensors  Node Id  Commands Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sensors/ack": {
+      "post": {
+        "tags": [
+          "sensors"
+        ],
+        "summary": "Acknowledge Command",
+        "description": "Acknowledge executed device command, update matching alerts to Acknowledged, and audit (Contract \u00a73).",
+        "operationId": "acknowledge_command_api_sensors_ack_post",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandAckRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandAckResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidents": {
+      "post": {
+        "tags": [
+          "incidents"
+        ],
+        "summary": "Create Incident",
+        "description": "Create a new Incident and trigger initial Plan V1 creation (Contract \u00a73).",
+        "operationId": "create_incident_api_incidents_post",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentCreateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "incidents"
+        ],
+        "summary": "List Incidents",
+        "description": "List all incidents, newest first (Contract \u00a73).",
+        "operationId": "list_incidents_api_incidents_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IncidentSchema"
+                  },
+                  "title": "Response List Incidents Api Incidents Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidents/{id}": {
+      "get": {
+        "tags": [
+          "incidents"
+        ],
+        "summary": "Get Incident",
+        "description": "Get single incident by ID (Contract \u00a73).",
+        "operationId": "get_incident_api_incidents__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidents/{id}/events": {
+      "post": {
+        "tags": [
+          "incidents"
+        ],
+        "summary": "Inject Incident Event",
+        "description": "Inject scenario event into an incident (Operator only, Contract \u00a73).",
+        "operationId": "inject_incident_event_api_incidents__id__events_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentEventRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IncidentEventResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidents/{id}/plans": {
+      "get": {
+        "tags": [
+          "incidents"
+        ],
+        "summary": "List Incident Plans",
+        "description": "List all plans for an incident, version ascending (Contract \u00a73).",
+        "operationId": "list_incident_plans_api_incidents__id__plans_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlanSummarySchema"
+                  },
+                  "title": "Response List Incident Plans Api Incidents  Id  Plans Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/pending": {
+      "get": {
+        "tags": [
+          "plans"
+        ],
+        "summary": "List Pending Plans",
+        "description": "List all plans with status PendingApproval (Contract \u00a73).",
+        "operationId": "list_pending_plans_api_plans_pending_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlanSummarySchema"
+                  },
+                  "title": "Response List Pending Plans Api Plans Pending Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/{id}": {
+      "get": {
+        "tags": [
+          "plans"
+        ],
+        "summary": "Get Plan",
+        "description": "Get full details of a specific plan by ID (Contract \u00a73).",
+        "operationId": "get_plan_api_plans__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/{id}/decision": {
+      "post": {
+        "tags": [
+          "plans"
+        ],
+        "summary": "Decide On Plan",
+        "description": "Human approval gate: Approver decides (Approve, RequestChanges, Reject) on a pending plan (Contract \u00a73).",
+        "operationId": "decide_on_plan_api_plans__id__decision_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanDecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanDecisionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plans/{id}/restore": {
+      "post": {
+        "tags": [
+          "plans"
+        ],
+        "summary": "Restore Plan Devices",
+        "description": "Issue RESTORE commands for all sensor nodes associated with the plan (Approver only, Contract \u00a73).",
+        "operationId": "restore_plan_devices_api_plans__id__restore_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanRestoreResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alerts": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "List Alerts",
+        "description": "List alerts, newest first, with optional status and plan_id filters (Contract \u00a73).",
+        "operationId": "list_alerts_api_alerts_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Drafted",
+                    "Approved",
+                    "Dispatched",
+                    "Acknowledged"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "plan_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Plan Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlertSchema"
+                  },
+                  "title": "Response List Alerts Api Alerts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alerts/{id}": {
+      "patch": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Patch Alert",
+        "description": "Edit alert text or reviewed flag while Drafted (Contract \u00a73).",
+        "operationId": "patch_alert_api_alerts__id__patch",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlertPatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/alerts/{id}/cap": {
+      "get": {
+        "tags": [
+          "alerts"
+        ],
+        "summary": "Get Alert Cap Xml",
+        "description": "Get CAP 1.2 XML for an alert with Exercise status (Contract \u00a73).",
+        "operationId": "get_alert_cap_xml_api_alerts__id__cap_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/field-reports": {
+      "post": {
+        "tags": [
+          "field-reports"
+        ],
+        "summary": "Submit Field Report",
+        "description": "Submit geo-tagged field report with prompt-injection quarantine and photo upload (Contract \u00a73).",
+        "operationId": "submit_field_report_api_field_reports_post",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_submit_field_report_api_field_reports_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FieldReportCreateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "field-reports"
+        ],
+        "summary": "List Field Reports",
+        "description": "List field reports, newest first, with optional verified filter (Contract \u00a73).",
+        "operationId": "list_field_reports_api_field_reports_get",
+        "parameters": [
+          {
+            "name": "verified",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Verified"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FieldReportSchema"
+                  },
+                  "title": "Response List Field Reports Api Field Reports Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/field-reports/{id}/verify": {
+      "post": {
+        "tags": [
+          "field-reports"
+        ],
+        "summary": "Verify Field Report",
+        "description": "Verify field report and trigger incident re-planning (Operator/Approver only, Contract \u00a73).",
+        "operationId": "verify_field_report_api_field_reports__id__verify_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FieldReportVerifyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/field-reports/{id}/photo": {
+      "get": {
+        "tags": [
+          "field-reports"
+        ],
+        "summary": "Get Field Report Photo",
+        "description": "Retrieve field report uploaded photo bytes (Contract \u00a73).",
+        "operationId": "get_field_report_photo_api_field_reports__id__photo_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/summary": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Get Insights Summary",
+        "description": "Overall dataset summary statistics (Contract \u00a73).",
+        "operationId": "get_insights_summary_api_insights_summary_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightsSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/monthly": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Get Monthly Insights",
+        "description": "Monthly rainfall, moisture and landslide breakdown (June-September, Contract \u00a73).",
+        "operationId": "get_monthly_insights_api_insights_monthly_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MonthlyInsightItem"
+                  },
+                  "title": "Response Get Monthly Insights Api Insights Monthly Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/sites": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Get Site Insights",
+        "description": "Per-location seasonal summaries across all 30 monitoring sites (Contract \u00a73).",
+        "operationId": "get_site_insights_api_insights_sites_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SiteInsightItem"
+                  },
+                  "title": "Response Get Site Insights Api Insights Sites Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/rain-class": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Get Rain Class Insights",
+        "description": "Landslide occurrence rate by official IMD rainfall intensity classification (Contract \u00a73).",
+        "operationId": "get_rain_class_insights_api_insights_rain_class_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RainClassInsightItem"
+                  },
+                  "title": "Response Get Rain Class Insights Api Insights Rain Class Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/threshold-grid": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Get Threshold Grid Insights",
+        "description": "Bivariate threshold grid of soil moisture vs 3-day rainfall (Contract \u00a73).",
+        "operationId": "get_threshold_grid_insights_api_insights_threshold_grid_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThresholdGridResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/windows": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Get Windows Insights",
+        "description": "Correlation between cumulative rainfall windows and landslide occurrence (Contract \u00a73).",
+        "operationId": "get_windows_insights_api_insights_windows_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WindowInsightItem"
+                  },
+                  "title": "Response Get Windows Insights Api Insights Windows Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights/model": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Get Model Metrics",
+        "description": "Trained ML landslide risk model performance metrics (Contract \u00a73).",
+        "operationId": "get_model_metrics_api_insights_model_get",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelMetricsSchema"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ask": {
+      "post": {
+        "tags": [
+          "ask"
+        ],
+        "summary": "Ask Question Endpoint",
+        "description": "Ask Mission Control question over latest plan and operational context (Contract \u00a73).",
+        "operationId": "ask_question_endpoint_api_ask_post",
+        "parameters": [
+          {
+            "name": "X-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Role"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActionSchema": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "P1",
+              "P2",
+              "P3"
+            ],
+            "title": "Priority"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "alert",
+              "road_closure",
+              "evacuation",
+              "siren",
+              "resource",
+              "monitor"
+            ],
+            "title": "Kind"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "owner": {
+            "type": "string",
+            "title": "Owner"
+          },
+          "requires_approval": {
+            "type": "boolean",
+            "title": "Requires Approval"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "priority",
+          "kind",
+          "description",
+          "owner",
+          "requires_approval"
+        ],
+        "title": "ActionSchema",
+        "description": "Action item per Contract \u00a72."
+      },
+      "AffectedLocationSchema": {
+        "properties": {
+          "location_id": {
+            "type": "integer",
+            "title": "Location Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Green",
+              "Yellow",
+              "Orange",
+              "Red"
+            ],
+            "title": "Level"
+          },
+          "risk_score": {
+            "type": "integer",
+            "title": "Risk Score"
+          },
+          "road_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Road Name"
+          },
+          "road_status": {
+            "type": "string",
+            "enum": [
+              "Open",
+              "At risk",
+              "Closed (recommended)"
+            ],
+            "title": "Road Status"
+          },
+          "shelter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shelter"
+          },
+          "hospital": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hospital"
+          },
+          "teams": {
+            "type": "integer",
+            "title": "Teams"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_id",
+          "name",
+          "level",
+          "risk_score",
+          "road_status",
+          "teams"
+        ],
+        "title": "AffectedLocationSchema",
+        "description": "Affected location summary in plan per Contract \u00a72."
+      },
+      "AgentRunSchema": {
+        "properties": {
+          "agent": {
+            "type": "string",
+            "title": "Agent"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "uses_llm": {
+            "type": "boolean",
+            "title": "Uses Llm"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ran",
+              "reused",
+              "skipped"
+            ],
+            "title": "Status"
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "started_at": {
+            "type": "string",
+            "title": "Started At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "agent",
+          "label",
+          "uses_llm",
+          "status",
+          "latency_ms",
+          "confidence",
+          "started_at"
+        ],
+        "title": "AgentRunSchema",
+        "description": "Agent run audit record per Contract \u00a72."
+      },
+      "AlertPatchRequest": {
+        "properties": {
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "reviewed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed"
+          }
+        },
+        "type": "object",
+        "title": "AlertPatchRequest",
+        "description": "Alert review/edit payload per Contract \u00a73."
+      },
+      "AlertSchema": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "plan_id": {
+            "type": "integer",
+            "title": "Plan Id"
+          },
+          "plan_version": {
+            "type": "integer",
+            "title": "Plan Version"
+          },
+          "location_id": {
+            "type": "integer",
+            "title": "Location Id"
+          },
+          "location_name": {
+            "type": "string",
+            "title": "Location Name"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Green",
+              "Yellow",
+              "Orange",
+              "Red"
+            ],
+            "title": "Level"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "kn",
+              "hi"
+            ],
+            "title": "Language"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "reviewed": {
+            "type": "boolean",
+            "title": "Reviewed"
+          },
+          "machine_translated": {
+            "type": "boolean",
+            "title": "Machine Translated"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Drafted",
+              "Approved",
+              "Dispatched",
+              "Acknowledged"
+            ],
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "commands": {
+            "items": {
+              "$ref": "#/components/schemas/DeviceCommandSchema"
+            },
+            "type": "array",
+            "title": "Commands"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "plan_id",
+          "plan_version",
+          "location_id",
+          "location_name",
+          "level",
+          "language",
+          "text",
+          "reviewed",
+          "machine_translated",
+          "status",
+          "created_at"
+        ],
+        "title": "AlertSchema",
+        "description": "Alert object per Contract \u00a72."
+      },
+      "AskRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "incident_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incident Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "AskRequest",
+        "description": "Question request payload per Contract \u00a73."
+      },
+      "AskResponse": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "used_llm": {
+            "type": "boolean",
+            "title": "Used Llm"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answer",
+          "sources",
+          "used_llm"
+        ],
+        "title": "AskResponse",
+        "description": "Answer response payload per Contract \u00a73."
+      },
+      "AssumptionSchema": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "valid": {
+            "type": "boolean",
+            "title": "Valid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "value",
+          "source",
+          "valid"
+        ],
+        "title": "AssumptionSchema",
+        "description": "Assumption item per Contract \u00a72."
+      },
+      "AuditEntrySchema": {
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "ts": {
+            "type": "string",
+            "title": "Ts"
+          },
+          "actor_role": {
+            "type": "string",
+            "title": "Actor Role"
+          },
+          "event": {
+            "type": "string",
+            "title": "Event"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          },
+          "prev_hash": {
+            "type": "string",
+            "title": "Prev Hash"
+          },
+          "hash": {
+            "type": "string",
+            "title": "Hash"
+          }
+        },
+        "type": "object",
+        "required": [
+          "seq",
+          "ts",
+          "actor_role",
+          "event",
+          "payload",
+          "prev_hash",
+          "hash"
+        ],
+        "title": "AuditEntrySchema",
+        "description": "Audit log entry per Contract \u00a72."
+      },
+      "AuditVerifyResponse": {
+        "properties": {
+          "valid": {
+            "type": "boolean",
+            "title": "Valid"
+          },
+          "checked": {
+            "type": "integer",
+            "title": "Checked"
+          },
+          "first_bad_seq": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Bad Seq"
+          }
+        },
+        "type": "object",
+        "required": [
+          "valid",
+          "checked"
+        ],
+        "title": "AuditVerifyResponse",
+        "description": "Audit chain verification result per Contract \u00a73."
+      },
+      "Body_submit_field_report_api_field_reports_post": {
+        "properties": {
+          "client_uuid": {
+            "type": "string",
+            "title": "Client Uuid"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "photo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "client_uuid",
+          "lat",
+          "lon",
+          "category",
+          "description"
+        ],
+        "title": "Body_submit_field_report_api_field_reports_post"
+      },
+      "CommandAckRequest": {
+        "properties": {
+          "command_id": {
+            "type": "string",
+            "title": "Command Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "ok"
+          }
+        },
+        "type": "object",
+        "required": [
+          "command_id"
+        ],
+        "title": "CommandAckRequest",
+        "description": "Command acknowledgment payload per Contract \u00a73."
+      },
+      "CommandAckResponse": {
+        "properties": {
+          "acked": {
+            "type": "boolean",
+            "title": "Acked"
+          }
+        },
+        "type": "object",
+        "required": [
+          "acked"
+        ],
+        "title": "CommandAckResponse",
+        "description": "Command acknowledgment response per Contract \u00a73."
+      },
+      "ConfidencePenalty": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "delta": {
+            "type": "number",
+            "title": "Delta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "delta"
+        ],
+        "title": "ConfidencePenalty",
+        "description": "Penalty breakdown item per Contract \u00a72."
+      },
+      "ConfidenceSchema": {
+        "properties": {
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "penalties": {
+            "items": {
+              "$ref": "#/components/schemas/ConfidencePenalty"
+            },
+            "type": "array",
+            "title": "Penalties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "penalties"
+        ],
+        "title": "ConfidenceSchema",
+        "description": "Confidence score per Contract \u00a72."
+      },
+      "DeviceCommandSchema": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "command_id": {
+            "type": "string",
+            "title": "Command Id"
+          },
+          "node_id": {
+            "type": "string",
+            "title": "Node Id"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "ALERT_HIGH",
+              "ALERT_CRITICAL",
+              "RESTORE"
+            ],
+            "title": "Action"
+          },
+          "plan_id": {
+            "type": "integer",
+            "title": "Plan Id"
+          },
+          "plan_version": {
+            "type": "integer",
+            "title": "Plan Version"
+          },
+          "signature": {
+            "type": "string",
+            "title": "Signature"
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "published",
+              "queued"
+            ],
+            "title": "Delivery"
+          },
+          "acked": {
+            "type": "boolean",
+            "title": "Acked"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "acked_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acked At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "command_id",
+          "node_id",
+          "action",
+          "plan_id",
+          "plan_version",
+          "signature",
+          "delivery",
+          "acked",
+          "created_at"
+        ],
+        "title": "DeviceCommandSchema",
+        "description": "Device command object per Contract \u00a72."
+      },
+      "DispatchedSummary": {
+        "properties": {
+          "alerts": {
+            "type": "integer",
+            "title": "Alerts"
+          },
+          "commands": {
+            "type": "integer",
+            "title": "Commands"
+          }
+        },
+        "type": "object",
+        "required": [
+          "alerts",
+          "commands"
+        ],
+        "title": "DispatchedSummary",
+        "description": "Dispatched alerts and commands count per Contract \u00a73."
+      },
+      "DriverSchema": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "contribution": {
+            "type": "number",
+            "title": "Contribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "label",
+          "contribution"
+        ],
+        "title": "DriverSchema",
+        "description": "Top driver item per Contract \u00a72."
+      },
+      "FeaturesSchema": {
+        "properties": {
+          "rain_mm": {
+            "type": "number",
+            "title": "Rain Mm"
+          },
+          "rain_3d_mm": {
+            "type": "number",
+            "title": "Rain 3D Mm"
+          },
+          "rain_5d_mm": {
+            "type": "number",
+            "title": "Rain 5D Mm"
+          },
+          "rain_7d_mm": {
+            "type": "number",
+            "title": "Rain 7D Mm"
+          },
+          "api_mm": {
+            "type": "number",
+            "title": "Api Mm"
+          },
+          "wet_spell_days": {
+            "type": "integer",
+            "title": "Wet Spell Days"
+          },
+          "heavy_rain": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Heavy Rain"
+          },
+          "humidity_pct": {
+            "type": "number",
+            "title": "Humidity Pct"
+          },
+          "sm_deep_pct": {
+            "type": "number",
+            "title": "Sm Deep Pct"
+          },
+          "slope_x_saturation": {
+            "type": "number",
+            "title": "Slope X Saturation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rain_mm",
+          "rain_3d_mm",
+          "rain_5d_mm",
+          "rain_7d_mm",
+          "api_mm",
+          "wet_spell_days",
+          "heavy_rain",
+          "humidity_pct",
+          "sm_deep_pct",
+          "slope_x_saturation"
+        ],
+        "title": "FeaturesSchema",
+        "description": "Features object per Contract \u00a72."
+      },
+      "FieldReportCreateResponse": {
+        "properties": {
+          "report": {
+            "$ref": "#/components/schemas/FieldReportSchema"
+          },
+          "created": {
+            "type": "boolean",
+            "title": "Created"
+          }
+        },
+        "type": "object",
+        "required": [
+          "report",
+          "created"
+        ],
+        "title": "FieldReportCreateResponse",
+        "description": "Field report creation response per Contract \u00a73."
+      },
+      "FieldReportSchema": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "client_uuid": {
+            "type": "string",
+            "title": "Client Uuid"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "location_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Name"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "crack",
+              "blockage",
+              "waterlogging",
+              "rockfall",
+              "other"
+            ],
+            "title": "Category"
+          },
+          "description_safe": {
+            "type": "string",
+            "title": "Description Safe"
+          },
+          "quarantined": {
+            "type": "boolean",
+            "title": "Quarantined"
+          },
+          "quarantine_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Quarantine Reasons"
+          },
+          "has_photo": {
+            "type": "boolean",
+            "title": "Has Photo"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "client_uuid",
+          "lat",
+          "lon",
+          "category",
+          "description_safe",
+          "quarantined",
+          "quarantine_reasons",
+          "has_photo",
+          "verified",
+          "created_at"
+        ],
+        "title": "FieldReportSchema",
+        "description": "Field report structure per Contract \u00a72."
+      },
+      "FieldReportVerifyResponse": {
+        "properties": {
+          "report": {
+            "$ref": "#/components/schemas/FieldReportSchema"
+          },
+          "plan_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "report"
+        ],
+        "title": "FieldReportVerifyResponse",
+        "description": "Field report verification response per Contract \u00a73."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IncidentCreateRequest": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "location_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "IncidentCreateRequest",
+        "description": "Request payload to create a new Incident per Contract \u00a73."
+      },
+      "IncidentCreateResponse": {
+        "properties": {
+          "incident": {
+            "$ref": "#/components/schemas/IncidentSchema"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/PlanSchema"
+          }
+        },
+        "type": "object",
+        "required": [
+          "incident",
+          "plan"
+        ],
+        "title": "IncidentCreateResponse",
+        "description": "Response payload on incident creation per Contract \u00a73."
+      },
+      "IncidentEventRequest": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "escalate_rain",
+              "crack_report",
+              "sensor_anomaly",
+              "node_offline",
+              "restore"
+            ],
+            "title": "Type"
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "IncidentEventRequest",
+        "description": "Request payload to inject an incident event per Contract \u00a73."
+      },
+      "IncidentEventResponse": {
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/PlanSchema"
+          }
+        },
+        "type": "object",
+        "required": [
+          "plan"
+        ],
+        "title": "IncidentEventResponse",
+        "description": "Response payload on event injection per Contract \u00a73."
+      },
+      "IncidentSchema": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "location_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Location Ids"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Open",
+              "Closed"
+            ],
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "latest_plan_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Plan Id"
+          },
+          "latest_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "as_of",
+          "location_ids",
+          "status",
+          "created_at"
+        ],
+        "title": "IncidentSchema",
+        "description": "Incident object per Contract \u00a72."
+      },
+      "IngestResponse": {
+        "properties": {
+          "stored": {
+            "type": "boolean",
+            "title": "Stored"
+          },
+          "reading_id": {
+            "type": "integer",
+            "title": "Reading Id"
+          },
+          "level_changed": {
+            "type": "boolean",
+            "title": "Level Changed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stored",
+          "reading_id",
+          "level_changed"
+        ],
+        "title": "IngestResponse",
+        "description": "Ingest endpoint response per Contract \u00a73."
+      },
+      "InsightsSummaryResponse": {
+        "properties": {
+          "rows": {
+            "type": "integer",
+            "title": "Rows"
+          },
+          "locations": {
+            "type": "integer",
+            "title": "Locations"
+          },
+          "districts": {
+            "type": "integer",
+            "title": "Districts"
+          },
+          "date_min": {
+            "type": "string",
+            "title": "Date Min"
+          },
+          "date_max": {
+            "type": "string",
+            "title": "Date Max"
+          },
+          "landslide_days": {
+            "type": "integer",
+            "title": "Landslide Days"
+          },
+          "prevalence_pct": {
+            "type": "number",
+            "title": "Prevalence Pct"
+          },
+          "peak_month": {
+            "type": "string",
+            "title": "Peak Month"
+          },
+          "peak_month_share_pct": {
+            "type": "number",
+            "title": "Peak Month Share Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rows",
+          "locations",
+          "districts",
+          "date_min",
+          "date_max",
+          "landslide_days",
+          "prevalence_pct",
+          "peak_month",
+          "peak_month_share_pct"
+        ],
+        "title": "InsightsSummaryResponse",
+        "description": "Insights summary response per Contract \u00a73."
+      },
+      "LocationRiskSchema": {
+        "properties": {
+          "location_id": {
+            "type": "integer",
+            "title": "Location Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "features": {
+            "$ref": "#/components/schemas/FeaturesSchema"
+          },
+          "fs": {
+            "type": "number",
+            "title": "Fs"
+          },
+          "fs_class": {
+            "type": "string",
+            "enum": [
+              "Stable",
+              "Marginal",
+              "Failed"
+            ],
+            "title": "Fs Class"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Green",
+              "Yellow",
+              "Orange",
+              "Red"
+            ],
+            "title": "Level"
+          },
+          "p_ml": {
+            "type": "number",
+            "title": "P Ml"
+          },
+          "risk_score": {
+            "type": "integer",
+            "title": "Risk Score"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/ConfidenceSchema"
+          },
+          "top_drivers": {
+            "items": {
+              "$ref": "#/components/schemas/DriverSchema"
+            },
+            "type": "array",
+            "title": "Top Drivers"
+          },
+          "rule_fired": {
+            "type": "string",
+            "title": "Rule Fired"
+          },
+          "landslides_to_date": {
+            "type": "integer",
+            "title": "Landslides To Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_id",
+          "name",
+          "district",
+          "as_of",
+          "features",
+          "fs",
+          "fs_class",
+          "level",
+          "p_ml",
+          "risk_score",
+          "confidence",
+          "top_drivers",
+          "rule_fired",
+          "landslides_to_date"
+        ],
+        "title": "LocationRiskSchema",
+        "description": "Comprehensive location risk assessment per Contract \u00a72."
+      },
+      "LocationSummary": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "elevation_m": {
+            "type": "number",
+            "title": "Elevation M"
+          },
+          "slope_deg": {
+            "type": "number",
+            "title": "Slope Deg"
+          },
+          "population_5km": {
+            "type": "integer",
+            "title": "Population 5Km"
+          },
+          "road_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Road Name"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Green",
+              "Yellow",
+              "Orange",
+              "Red"
+            ],
+            "title": "Level"
+          },
+          "risk_score": {
+            "type": "integer",
+            "title": "Risk Score"
+          },
+          "fs": {
+            "type": "number",
+            "title": "Fs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "district",
+          "lat",
+          "lon",
+          "elevation_m",
+          "slope_deg",
+          "population_5km",
+          "level",
+          "risk_score",
+          "fs"
+        ],
+        "title": "LocationSummary",
+        "description": "Location summary per Contract \u00a72."
+      },
+      "MetaResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "date_min": {
+            "type": "string",
+            "title": "Date Min"
+          },
+          "date_max": {
+            "type": "string",
+            "title": "Date Max"
+          },
+          "locations": {
+            "type": "integer",
+            "title": "Locations"
+          },
+          "observations": {
+            "type": "integer",
+            "title": "Observations"
+          },
+          "landslide_days": {
+            "type": "integer",
+            "title": "Landslide Days"
+          },
+          "mqtt_enabled": {
+            "type": "boolean",
+            "title": "Mqtt Enabled"
+          },
+          "mqtt_connected": {
+            "type": "boolean",
+            "title": "Mqtt Connected"
+          },
+          "llm_enabled": {
+            "type": "boolean",
+            "title": "Llm Enabled"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "date_min",
+          "date_max",
+          "locations",
+          "observations",
+          "landslide_days",
+          "mqtt_enabled",
+          "mqtt_connected",
+          "llm_enabled"
+        ],
+        "title": "MetaResponse",
+        "description": "Meta endpoint response per Contract \u00a73."
+      },
+      "ModelMetricsSchema": {
+        "properties": {
+          "trained_at": {
+            "type": "string",
+            "title": "Trained At"
+          },
+          "n_train": {
+            "type": "integer",
+            "title": "N Train"
+          },
+          "n_test": {
+            "type": "integer",
+            "title": "N Test"
+          },
+          "positives_train": {
+            "type": "integer",
+            "title": "Positives Train"
+          },
+          "positives_test": {
+            "type": "integer",
+            "title": "Positives Test"
+          },
+          "pr_auc": {
+            "type": "number",
+            "title": "Pr Auc"
+          },
+          "roc_auc": {
+            "type": "number",
+            "title": "Roc Auc"
+          },
+          "precision_at_05": {
+            "type": "number",
+            "title": "Precision At 05"
+          },
+          "recall_at_05": {
+            "type": "number",
+            "title": "Recall At 05"
+          },
+          "features": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Features"
+          },
+          "coefficients": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Coefficients"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "trained_at",
+          "n_train",
+          "n_test",
+          "positives_train",
+          "positives_test",
+          "pr_auc",
+          "roc_auc",
+          "precision_at_05",
+          "recall_at_05",
+          "features",
+          "coefficients",
+          "note"
+        ],
+        "title": "ModelMetricsSchema",
+        "description": "Model evaluation metrics object per Contract \u00a73."
+      },
+      "MonthlyInsightItem": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month"
+          },
+          "mean_rain_per_site_mm": {
+            "type": "number",
+            "title": "Mean Rain Per Site Mm"
+          },
+          "heavy_rain_days": {
+            "type": "integer",
+            "title": "Heavy Rain Days"
+          },
+          "mean_deep_sm_pct": {
+            "type": "number",
+            "title": "Mean Deep Sm Pct"
+          },
+          "landslides": {
+            "type": "integer",
+            "title": "Landslides"
+          },
+          "share_pct": {
+            "type": "number",
+            "title": "Share Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "mean_rain_per_site_mm",
+          "heavy_rain_days",
+          "mean_deep_sm_pct",
+          "landslides",
+          "share_pct"
+        ],
+        "title": "MonthlyInsightItem",
+        "description": "Monthly summary insight item per Contract \u00a73."
+      },
+      "ObservationSchema": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "rain_mm": {
+            "type": "number",
+            "title": "Rain Mm"
+          },
+          "tmax_c": {
+            "type": "number",
+            "title": "Tmax C"
+          },
+          "tmin_c": {
+            "type": "number",
+            "title": "Tmin C"
+          },
+          "humidity_pct": {
+            "type": "number",
+            "title": "Humidity Pct"
+          },
+          "sm_shallow_pct": {
+            "type": "number",
+            "title": "Sm Shallow Pct"
+          },
+          "sm_deep_pct": {
+            "type": "number",
+            "title": "Sm Deep Pct"
+          },
+          "landslide": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Landslide"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "rain_mm",
+          "tmax_c",
+          "tmin_c",
+          "humidity_pct",
+          "sm_shallow_pct",
+          "sm_deep_pct",
+          "landslide"
+        ],
+        "title": "ObservationSchema",
+        "description": "Daily weather and landslide observation per Contract \u00a72."
+      },
+      "PlanDecisionRequest": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "Approve",
+              "RequestChanges",
+              "Reject"
+            ],
+            "title": "Decision"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "title": "PlanDecisionRequest",
+        "description": "Payload to decide on a plan per Contract \u00a73."
+      },
+      "PlanDecisionResponse": {
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/PlanSchema"
+          },
+          "dispatched": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DispatchedSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "plan"
+        ],
+        "title": "PlanDecisionResponse",
+        "description": "Decision endpoint response per Contract \u00a73."
+      },
+      "PlanDiffChangedItem": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "from": {
+            "type": "string",
+            "title": "From"
+          },
+          "to": {
+            "type": "string",
+            "title": "To"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "from",
+          "to"
+        ],
+        "title": "PlanDiffChangedItem",
+        "description": "Changed field item in PlanDiff per Contract \u00a72."
+      },
+      "PlanDiffSchema": {
+        "properties": {
+          "risk_delta": {
+            "type": "integer",
+            "title": "Risk Delta"
+          },
+          "confidence_delta": {
+            "type": "number",
+            "title": "Confidence Delta"
+          },
+          "changed": {
+            "items": {
+              "$ref": "#/components/schemas/PlanDiffChangedItem"
+            },
+            "type": "array",
+            "title": "Changed"
+          },
+          "actions_added": {
+            "items": {
+              "$ref": "#/components/schemas/ActionSchema"
+            },
+            "type": "array",
+            "title": "Actions Added"
+          },
+          "actions_removed": {
+            "items": {
+              "$ref": "#/components/schemas/ActionSchema"
+            },
+            "type": "array",
+            "title": "Actions Removed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "risk_delta",
+          "confidence_delta",
+          "changed",
+          "actions_added",
+          "actions_removed"
+        ],
+        "title": "PlanDiffSchema",
+        "description": "Plan difference structure per Contract \u00a72."
+      },
+      "PlanRestoreResponse": {
+        "properties": {
+          "commands": {
+            "type": "integer",
+            "title": "Commands"
+          }
+        },
+        "type": "object",
+        "required": [
+          "commands"
+        ],
+        "title": "PlanRestoreResponse",
+        "description": "Restore endpoint response per Contract \u00a73."
+      },
+      "PlanSchema": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "incident_id": {
+            "type": "integer",
+            "title": "Incident Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "PendingApproval",
+              "ChangesRequested",
+              "Approved",
+              "Rejected",
+              "Dispatched",
+              "Superseded"
+            ],
+            "title": "Status"
+          },
+          "risk_score": {
+            "type": "integer",
+            "title": "Risk Score"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Green",
+              "Yellow",
+              "Orange",
+              "Red"
+            ],
+            "title": "Level"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "actions_needing_approval": {
+            "type": "integer",
+            "title": "Actions Needing Approval"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/ConfidenceSchema"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/PlanSummarySummary"
+          },
+          "diff": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanDiffSchema"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assumptions": {
+            "items": {
+              "$ref": "#/components/schemas/AssumptionSchema"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "agent_runs": {
+            "items": {
+              "$ref": "#/components/schemas/AgentRunSchema"
+            },
+            "type": "array",
+            "title": "Agent Runs"
+          },
+          "alerts": {
+            "items": {
+              "$ref": "#/components/schemas/AlertSchema"
+            },
+            "type": "array",
+            "title": "Alerts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "incident_id",
+          "version",
+          "status",
+          "risk_score",
+          "level",
+          "created_at",
+          "actions_needing_approval",
+          "confidence",
+          "summary",
+          "assumptions",
+          "agent_runs",
+          "alerts"
+        ],
+        "title": "PlanSchema",
+        "description": "Full Plan object per Contract \u00a72."
+      },
+      "PlanSummarySchema": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "incident_id": {
+            "type": "integer",
+            "title": "Incident Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "PendingApproval",
+              "ChangesRequested",
+              "Approved",
+              "Rejected",
+              "Dispatched",
+              "Superseded"
+            ],
+            "title": "Status"
+          },
+          "risk_score": {
+            "type": "integer",
+            "title": "Risk Score"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Green",
+              "Yellow",
+              "Orange",
+              "Red"
+            ],
+            "title": "Level"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "actions_needing_approval": {
+            "type": "integer",
+            "title": "Actions Needing Approval"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "incident_id",
+          "version",
+          "status",
+          "risk_score",
+          "level",
+          "created_at",
+          "actions_needing_approval"
+        ],
+        "title": "PlanSummarySchema",
+        "description": "Plan summary item for list endpoints per Contract \u00a72."
+      },
+      "PlanSummarySummary": {
+        "properties": {
+          "situation": {
+            "type": "string",
+            "title": "Situation"
+          },
+          "intent": {
+            "type": "string",
+            "title": "Intent"
+          },
+          "narrative": {
+            "type": "string",
+            "title": "Narrative"
+          },
+          "narrative_source": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "template"
+            ],
+            "title": "Narrative Source"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionSchema"
+            },
+            "type": "array",
+            "title": "Actions"
+          },
+          "affected": {
+            "items": {
+              "$ref": "#/components/schemas/AffectedLocationSchema"
+            },
+            "type": "array",
+            "title": "Affected"
+          },
+          "population_exposed": {
+            "type": "integer",
+            "title": "Population Exposed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "situation",
+          "intent",
+          "narrative",
+          "narrative_source",
+          "actions",
+          "affected",
+          "population_exposed"
+        ],
+        "title": "PlanSummarySummary",
+        "description": "Summary section of Plan object per Contract \u00a72."
+      },
+      "RainClassInsightItem": {
+        "properties": {
+          "imd_class": {
+            "type": "string",
+            "enum": [
+              "No rain",
+              "Very light",
+              "Light",
+              "Moderate",
+              "Heavy",
+              "Very heavy",
+              "Extremely heavy"
+            ],
+            "title": "Imd Class"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "landslides": {
+            "type": "integer",
+            "title": "Landslides"
+          },
+          "rate_pct": {
+            "type": "number",
+            "title": "Rate Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "imd_class",
+          "days",
+          "landslides",
+          "rate_pct"
+        ],
+        "title": "RainClassInsightItem",
+        "description": "IMD rainfall class rate item per Contract \u00a73."
+      },
+      "RiskOverviewKPIs": {
+        "properties": {
+          "locations": {
+            "type": "integer",
+            "title": "Locations"
+          },
+          "red": {
+            "type": "integer",
+            "title": "Red"
+          },
+          "orange": {
+            "type": "integer",
+            "title": "Orange"
+          },
+          "yellow": {
+            "type": "integer",
+            "title": "Yellow"
+          },
+          "green": {
+            "type": "integer",
+            "title": "Green"
+          },
+          "max_risk_score": {
+            "type": "integer",
+            "title": "Max Risk Score"
+          },
+          "max_risk_location": {
+            "type": "string",
+            "title": "Max Risk Location"
+          },
+          "landslide_days_to_date": {
+            "type": "integer",
+            "title": "Landslide Days To Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "locations",
+          "red",
+          "orange",
+          "yellow",
+          "green",
+          "max_risk_score",
+          "max_risk_location",
+          "landslide_days_to_date"
+        ],
+        "title": "RiskOverviewKPIs",
+        "description": "Risk overview KPIs per Contract \u00a73."
+      },
+      "RiskOverviewResponse": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "title": "As Of"
+          },
+          "kpis": {
+            "$ref": "#/components/schemas/RiskOverviewKPIs"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/LocationRiskSchema"
+            },
+            "type": "array",
+            "title": "Locations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "kpis",
+          "locations"
+        ],
+        "title": "RiskOverviewResponse",
+        "description": "Risk overview response per Contract \u00a73."
+      },
+      "RiskTimelinePoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "mean_rain_mm": {
+            "type": "number",
+            "title": "Mean Rain Mm"
+          },
+          "n_orange": {
+            "type": "integer",
+            "title": "N Orange"
+          },
+          "n_red": {
+            "type": "integer",
+            "title": "N Red"
+          },
+          "landslides": {
+            "type": "integer",
+            "title": "Landslides"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "mean_rain_mm",
+          "n_orange",
+          "n_red",
+          "landslides"
+        ],
+        "title": "RiskTimelinePoint",
+        "description": "Regional risk timeline point per Contract \u00a73."
+      },
+      "SensorNodeSchema": {
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "title": "Node Id"
+          },
+          "location_id": {
+            "type": "integer",
+            "title": "Location Id"
+          },
+          "location_name": {
+            "type": "string",
+            "title": "Location Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "online",
+              "stale",
+              "offline"
+            ],
+            "title": "Status"
+          },
+          "last_seen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Seen"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Normal",
+                  "Watch",
+                  "Warning",
+                  "Critical"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "latest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SensorReadingSchema"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "node_id",
+          "location_id",
+          "location_name",
+          "status"
+        ],
+        "title": "SensorNodeSchema",
+        "description": "Sensor node object per Contract \u00a72."
+      },
+      "SensorReadingSchema": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "node_id": {
+            "type": "string",
+            "title": "Node Id"
+          },
+          "ts": {
+            "type": "string",
+            "title": "Ts"
+          },
+          "rain_pct": {
+            "type": "number",
+            "title": "Rain Pct"
+          },
+          "soil_shallow_pct": {
+            "type": "number",
+            "title": "Soil Shallow Pct"
+          },
+          "soil_deep_pct": {
+            "type": "number",
+            "title": "Soil Deep Pct"
+          },
+          "crack_mm": {
+            "type": "number",
+            "title": "Crack Mm"
+          },
+          "tilt_x": {
+            "type": "number",
+            "title": "Tilt X"
+          },
+          "tilt_y": {
+            "type": "number",
+            "title": "Tilt Y"
+          },
+          "vibration": {
+            "type": "number",
+            "title": "Vibration"
+          },
+          "temp_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temp C"
+          },
+          "humidity_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity Pct"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Normal",
+              "Watch",
+              "Warning",
+              "Critical"
+            ],
+            "title": "Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "node_id",
+          "ts",
+          "rain_pct",
+          "soil_shallow_pct",
+          "soil_deep_pct",
+          "crack_mm",
+          "tilt_x",
+          "tilt_y",
+          "vibration",
+          "level"
+        ],
+        "title": "SensorReadingSchema",
+        "description": "Sensor reading object per Contract \u00a72."
+      },
+      "SimulateRequest": {
+        "properties": {
+          "slope_deg": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Slope Deg",
+            "description": "Slope in degrees (0\u201360)"
+          },
+          "sm_deep_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Sm Deep Pct",
+            "description": "Deep soil moisture percentage (0\u2013100)"
+          },
+          "rain_3d_mm": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Rain 3D Mm",
+            "description": "3-day cumulative rainfall in mm (0\u20131000)"
+          },
+          "c": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "C",
+            "description": "Soil cohesion in kPa",
+            "default": 5.0
+          },
+          "c_root": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "C Root",
+            "description": "Root cohesion in kPa",
+            "default": 3.0
+          },
+          "phi_deg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phi Deg",
+            "description": "Friction angle in degrees",
+            "default": 32.0
+          },
+          "z": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z",
+            "description": "Soil depth in meters",
+            "default": 1.5
+          },
+          "humidity_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity Pct",
+            "description": "Relative humidity percentage",
+            "default": 92.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "slope_deg",
+          "sm_deep_pct",
+          "rain_3d_mm"
+        ],
+        "title": "SimulateRequest",
+        "description": "Simulation request body per Contract \u00a73."
+      },
+      "SimulateResponse": {
+        "properties": {
+          "fs": {
+            "type": "number",
+            "title": "Fs"
+          },
+          "fs_class": {
+            "type": "string",
+            "enum": [
+              "Stable",
+              "Marginal",
+              "Failed"
+            ],
+            "title": "Fs Class"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Green",
+              "Yellow",
+              "Orange",
+              "Red"
+            ],
+            "title": "Level"
+          },
+          "p_ml": {
+            "type": "number",
+            "title": "P Ml"
+          },
+          "risk_score": {
+            "type": "integer",
+            "title": "Risk Score"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fs",
+          "fs_class",
+          "level",
+          "p_ml",
+          "risk_score",
+          "explanation",
+          "assumptions"
+        ],
+        "title": "SimulateResponse",
+        "description": "Simulation result per Contract \u00a73."
+      },
+      "SiteInsightItem": {
+        "properties": {
+          "location_id": {
+            "type": "integer",
+            "title": "Location Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "season_rain_mm": {
+            "type": "number",
+            "title": "Season Rain Mm"
+          },
+          "max_1day_mm": {
+            "type": "number",
+            "title": "Max 1Day Mm"
+          },
+          "heavy_days": {
+            "type": "integer",
+            "title": "Heavy Days"
+          },
+          "mean_deep_sm_pct": {
+            "type": "number",
+            "title": "Mean Deep Sm Pct"
+          },
+          "slope_deg": {
+            "type": "number",
+            "title": "Slope Deg"
+          },
+          "landslide_days": {
+            "type": "integer",
+            "title": "Landslide Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_id",
+          "name",
+          "district",
+          "season_rain_mm",
+          "max_1day_mm",
+          "heavy_days",
+          "mean_deep_sm_pct",
+          "slope_deg",
+          "landslide_days"
+        ],
+        "title": "SiteInsightItem",
+        "description": "Per-site summary insight item per Contract \u00a73."
+      },
+      "TelemetryIn": {
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "title": "Node Id"
+          },
+          "ts": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ts"
+          },
+          "rain_pct": {
+            "type": "number",
+            "title": "Rain Pct"
+          },
+          "soil_shallow_pct": {
+            "type": "number",
+            "title": "Soil Shallow Pct"
+          },
+          "soil_deep_pct": {
+            "type": "number",
+            "title": "Soil Deep Pct"
+          },
+          "crack_mm": {
+            "type": "number",
+            "title": "Crack Mm"
+          },
+          "tilt_x": {
+            "type": "number",
+            "title": "Tilt X"
+          },
+          "tilt_y": {
+            "type": "number",
+            "title": "Tilt Y"
+          },
+          "vibration": {
+            "type": "number",
+            "title": "Vibration"
+          },
+          "temp_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temp C"
+          },
+          "humidity_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity Pct"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Normal",
+              "Watch",
+              "Warning",
+              "Critical"
+            ],
+            "title": "Level",
+            "default": "Normal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "node_id",
+          "rain_pct",
+          "soil_shallow_pct",
+          "soil_deep_pct",
+          "crack_mm",
+          "tilt_x",
+          "tilt_y",
+          "vibration"
+        ],
+        "title": "TelemetryIn",
+        "description": "Incoming sensor telemetry reading."
+      },
+      "ThresholdGridCell": {
+        "properties": {
+          "sm_bin": {
+            "type": "string",
+            "title": "Sm Bin"
+          },
+          "rain_bin": {
+            "type": "string",
+            "title": "Rain Bin"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "rate_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sm_bin",
+          "rain_bin",
+          "days"
+        ],
+        "title": "ThresholdGridCell",
+        "description": "Cell in the soil moisture vs rainfall threshold grid per Contract \u00a73."
+      },
+      "ThresholdGridResponse": {
+        "properties": {
+          "sm_bins": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sm Bins"
+          },
+          "rain_bins": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rain Bins"
+          },
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/ThresholdGridCell"
+            },
+            "type": "array",
+            "title": "Cells"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sm_bins",
+          "rain_bins",
+          "cells"
+        ],
+        "title": "ThresholdGridResponse",
+        "description": "Threshold grid response per Contract \u00a73."
+      },
+      "TimelinePoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "rain_mm": {
+            "type": "number",
+            "title": "Rain Mm"
+          },
+          "rain_3d_mm": {
+            "type": "number",
+            "title": "Rain 3D Mm"
+          },
+          "sm_shallow_pct": {
+            "type": "number",
+            "title": "Sm Shallow Pct"
+          },
+          "sm_deep_pct": {
+            "type": "number",
+            "title": "Sm Deep Pct"
+          },
+          "fs": {
+            "type": "number",
+            "title": "Fs"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Green",
+              "Yellow",
+              "Orange",
+              "Red"
+            ],
+            "title": "Level"
+          },
+          "landslide": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Landslide"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "rain_mm",
+          "rain_3d_mm",
+          "sm_shallow_pct",
+          "sm_deep_pct",
+          "fs",
+          "level",
+          "landslide"
+        ],
+        "title": "TimelinePoint",
+        "description": "Historical timeline point per Contract \u00a72."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WindowInsightItem": {
+        "properties": {
+          "window_days": {
+            "type": "integer",
+            "title": "Window Days"
+          },
+          "r": {
+            "type": "number",
+            "title": "R"
+          }
+        },
+        "type": "object",
+        "required": [
+          "window_days",
+          "r"
+        ],
+        "title": "WindowInsightItem",
+        "description": "Rainfall accumulation window correlation item per Contract \u00a73."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "rules": [
+    {
+      "level": "Red",
+      "conditions": [
+        {
+          "rain_3d_mm_gte": 300,
+          "sm_deep_pct_gte": 88
+        },
+        {
+          "fs_lt": 1.0,
+          "rain_3d_mm_gte": 200
+        }
+      ],
+      "operator": "or",
+      "description": "3-day rain ≥ 300 mm and deep soil ≥ 88 %, OR FS < 1.0 and 3-day rain ≥ 200 mm"
+    },
+    {
+      "level": "Orange",
+      "conditions": [
+        {
+          "rain_3d_mm_gte": 200,
+          "sm_deep_pct_gte": 85
+        }
+      ],
+      "operator": "and",
+      "description": "3-day rain ≥ 200 mm and deep soil ≥ 85 %"
+    },
+    {
+      "level": "Yellow",
+      "conditions": [
+        {
+          "rain_3d_mm_gte": 100
+        },
+        {
+          "sm_deep_pct_gte": 88
+        }
+      ],
+      "operator": "or",
+      "description": "3-day rain ≥ 100 mm OR deep soil ≥ 88 %"
+    },
+    {
+      "level": "Green",
+      "conditions": [],
+      "operator": "default",
+      "description": "Otherwise conditions within normal thresholds"
+    }
+  ],
+  "note": "Provisional thresholds derived from EDA on simulated data — recalibrate on real data."
+}

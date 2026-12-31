@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: climateguard-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./climateguard.db
+      - DATA_FILE=data/Karnataka_Ghats_Climate_Model_3.xlsx
+      - DEMO_AS_OF=2024-07-31
+      - MQTT_ENABLED=true
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+      - COMMAND_HMAC_SECRET=change-me
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: climateguard-mosquitto
+    ports:
+      - "1883:1883"
+    restart: unless-stopped

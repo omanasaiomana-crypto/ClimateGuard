@@ -1,0 +1,43 @@
+# Environments
+backend/.venv/
+backend/venv/
+.venv/
+
+# Python cache & test
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.log
+
+# Secrets & local env
+backend/.env
+backend/firmware/ClimateGuard_Node/secrets.h
+
+# Database & model binaries
+backend/climateguard.db
+backend/models/*.joblib
+
+# Uploads (preserve .gitkeep)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Frontend
+node_modules/
+dist/
+
+# Environment files (keep examples)
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build and coverage
+coverage/
+htmlcov/

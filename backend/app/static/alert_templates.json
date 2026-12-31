@@ -1,0 +1,22 @@
+{
+  "Red": {
+    "en": "EMERGENCY WARNING: Critical landslide risk in {location_name}. Evacuate vulnerable slopes immediately to nearest shelter. Road {road_name} closed.",
+    "kn": "ತುರ್ತು ಎಚ್ಚರಿಕೆ: {location_name} ನಲ್ಲಿ ತೀವ್ರ ಭೂಕುಸಿತದ ಅಪಾಯವಿದೆ. ತಕ್ಷಣ ಸುರಕ್ಷಿತ ಸ್ಥಳಕ್ಕೆ ತೆರಳಿ. ರಸ್ತೆ {road_name} ಮುಚ್ಚಲಾಗಿದೆ.",
+    "hi": "आपातकालीन चेतावनी: {location_name} में गंभीर भूस्खलन का खतरा है। तुरंत सुरक्षित स्थान पर जाएं। सड़क {road_name} बंद है।"
+  },
+  "Orange": {
+    "en": "HIGH ALERT: Severe landslide danger in {location_name}. Avoid hillside travel on {road_name}. Prepare for potential evacuation.",
+    "kn": "ಹೆಚ್ಚಿನ ಎಚ್ಚರಿಕೆ: {location_name} ನಲ್ಲಿ ಭೂಕುಸಿತದ ಸಾಧ್ಯತೆ ಹೆಚ್ಚಾಗಿದೆ. {road_name} ನಲ್ಲಿ ಪ್ರಯಾಣವನ್ನು ತಪ್ಪಿಸಿ.",
+    "hi": "उच्च चेतावनी: {location_name} में भूस्खलन की अत्यधिक संभावना है। {road_name} पर यात्रा से बचें।"
+  },
+  "Yellow": {
+    "en": "WATCH: Moderate landslide risk in {location_name}. Monitor local weather and sensor updates.",
+    "kn": "ಜಾಗರೂಕರಾಗಿರಿ: {location_name} ನಲ್ಲಿ ಮಧ್ಯಮ ಭೂಕುಸಿತದ ಅಪಾಯವಿದೆ. ಹವಾಮಾನ ವರದಿಗಳನ್ನು ಗಮನಿಸಿ.",
+    "hi": "सतर्कता: {location_name} में मध्यम भूस्खलन जोखिम। मौसम की जानकारी पर नजर रखें।"
+  },
+  "Green": {
+    "en": "ADVISORY: Normal conditions in {location_name}. Regular monitoring in progress.",
+    "kn": "ಮಾಹಿತಿ: {location_name} ನಲ್ಲಿ ಸಾಮಾನ್ಯ ಪರಿಸ್ಥಿತಿ ಇದೆ. ನಿರಂತರ ನಿಗಾ ವಹಿಸಲಾಗಿದೆ.",
+    "hi": "सलाह: {location_name} में सामान्य स्थिति है। नियमित निगरानी जारी है।"
+  }
+}
